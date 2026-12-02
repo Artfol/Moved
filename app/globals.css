@@ -2,25 +2,109 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #15162c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-ink: #15162c;
+  --color-paper: #f3f1ec;
+
+  --color-cream: #f4e4c8;
+  --color-cream-ink: #3a2c17;
+
+  --color-pink: #ffabcb;
+  --color-pink-strong: #e8407f;
+  --color-pink-ink: #5c1536;
+
+  --color-periwinkle: #aab3f5;
+  --color-periwinkle-ink: #1d2160;
+
+  --color-yellow: #f7cb3d;
+  --color-yellow-ink: #3d2e05;
+
+  /* One typeface everywhere: Instrument Serif carries body, display and mono
+     slots alike, so `font-display` etc. keep working without edits. */
+  --font-sans: var(--font-instrument);
+  --font-mono: var(--font-instrument);
+  --font-display: var(--font-instrument);
+
+  /* Instrument Serif runs tight, so the whole site gets a little air: body
+     text picks up 0.02em below, and `tracking-tight` — which every heading
+     uses — is redefined from Tailwind's -0.025em to a hair of positive
+     spacing, keeping headings just tighter than body copy. */
+  --tracking-tight: 0.01em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* The page background lives on <html> so the fixed parallax layers, which sit
+   at z-0 above <body>, are never painted over by the body's own background. */
+html {
+  background-color: var(--background);
+}
+
+/* Keep in-page anchors clear of the sticky header. */
+section[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 body {
-  background: var(--background);
+  background: transparent;
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-instrument), Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
 }
+
+/* Semi-opaque white panels over the parallax backdrop. The blur is doing the
+   real work: the stars tile is high contrast, and body copy laid straight over
+   it is unreadable without softening what shows through.
+
+   These live in @layer components so Tailwind utilities still outrank them.
+   Unlayered, `.glass-bar`'s own `position` silently beat `sticky` on the
+   header and dropped it out of the viewport on scroll. */
+@layer components {
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 14px 40px -12px rgba(21, 22, 44, 0.22),
+    0 4px 12px -6px rgba(21, 22, 44, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Edge-to-edge bars (the sticky header) only have a bottom edge to catch
+   light, so the lift is needed on that side alone. */
+.glass-bar {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 -1px 0 rgba(21, 22, 44, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 6px 24px -16px rgba(21, 22, 44, 0.2);
+}
+
+/* No blur means the backdrop reads straight through, so the fill has to carry
+   the legibility on its own. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-bar {
+    background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+}
+
+.highlight-note {
+  background-color: var(--color-yellow);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.05em 0.3em;
+  border-radius: 0.3em;
+}
+
+
+

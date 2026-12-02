@@ -1,30 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "./components/smooth-scroll";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Instrument Serif only comes in 400 (plus italic); heavier weights on the
+// page are synthesized by the browser.
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Artiss, Social commerce",
+  title: "Artfol is joining Artiss",
   description:
-    "A marketplace for original work, built so that selling your art never means surrendering it. Join the private beta waitlist.",
+    "Artfol is becoming Artiss. Here's what's changing, what's staying the same, and what happens next.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${instrument.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col text-ink">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
