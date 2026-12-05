@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
-import ArchiveGallery from "./archive-gallery";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Artfol — Archive",
-  description: "A look back through the Artfol archive, year by year.",
-};
-
+// The archive is parked, not gone: archive-gallery.tsx is still here and this
+// page just needs its body restored to bring it back.
 export default function Archive() {
-  return <ArchiveGallery />;
+  redirect("/");
 }
